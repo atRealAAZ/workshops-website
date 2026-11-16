@@ -33,10 +33,10 @@ Pagina's: `/`, `/workshops/`, `/workshops/<slug>/`, `/aanpak/`, `/over/`,
   Pas dan komen er een sitemap, canonieke links en een `Sitemap:`-regel in
   `robots.txt` in de build.
 - **E-mailadres:** `contactEmail` in `src/config.ts` is nog een plaatshouder.
-- **Formulier:** zonder `formEndpoint` opent het formulier het mailprogramma
-  van de bezoeker met de aanvraag erin. Met een endpoint (Formspree, Basin,
-  Web3Forms) gaat het als JSON-POST direct weg. De privacypagina noemt de
-  externe dienst dan vanzelf.
+- **Formulier:** gaat via Web3Forms (`formEndpoint`, `formKey` in
+  `src/config.ts`) naar de Gmail waar de key bij hoort. Web3Forms weigert
+  verzoeken van buiten een browser, dus testen met curl werkt niet. Maak
+  `formEndpoint` leeg om terug te vallen op het mailprogramma van de bezoeker.
 - **Bron van de inhoud:** de workshops zelf staan in
   `~/Projects/Workshops/autom_workshops/sessions/<slug>/` (brief.md,
   structuur.md). Verandert daar het programma, werk dan `src/data/workshops.ts`

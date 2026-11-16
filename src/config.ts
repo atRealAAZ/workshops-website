@@ -12,10 +12,12 @@ export const site = {
   url: '',
 
   // TODO: vervang door je echte adres. example.com is een plaatshouder.
-  contactEmail: 'a.a.zwartsenberg@gmail.com',
+  contactEmail: 'hallo@meemaken.xyz',
 
-  // Laat leeg: het formulier opent dan het mailprogramma van de bezoeker met
-  // de aanvraag erin. Vul een endpoint in (bijv. Formspree, Basin, Web3Forms)
-  // om het formulier direct te laten versturen via een POST met JSON.
-  formEndpoint: '',
+  // Het formulier gaat via Web3Forms naar de Gmail waar de key bij hoort.
+  // De key is bedoeld om openbaar te zijn. Maak formEndpoint leeg om terug te
+  // vallen op het mailprogramma van de bezoeker.
+  formEndpoint: 'https://api.web3forms.com/submit',
+  formKey: '0bb3210a-2fde-4c9e-ad3c-6a3102c582d1',
+  formDienst: 'Web3Forms',
 };

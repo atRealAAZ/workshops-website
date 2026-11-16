@@ -12,7 +12,7 @@ import { site } from '../config';
     <h2>Het contactformulier</h2>
     <p>Als je het contactformulier invult, gebruik ik je naam, e-mailadres, organisatie en wat je verder invult alleen om je aanvraag te beantwoorden en een workshop met je te plannen. Je gegevens worden niet gedeeld met anderen en niet gebruikt voor een nieuwsbrief.</p>
     {site.formEndpoint && (
-      <p>Het formulier wordt verstuurd via een externe formulierdienst, die je bericht doorstuurt per e-mail.</p>
+      <p>Het formulier wordt verstuurd via {site.formDienst}, een externe formulierdienst die je bericht per e-mail aan mij doorstuurt.</p>
     )}
     <p>Na afloop van ons contact bewaar ik je gegevens niet langer dan nodig is voor de afspraak en de administratie.</p>
 

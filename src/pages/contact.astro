@@ -23,6 +23,7 @@ const daarna = [
       novalidate
       data-endpoint={site.formEndpoint}
       data-email={site.contactEmail}
+      data-key={site.formKey}
     >
       <div class="veld">
         <label for="naam">Naam</label>
@@ -95,6 +96,9 @@ const daarna = [
         <label for="akkoord">Ik ga akkoord met de <a href="/privacy/">privacyverklaring</a></label>
         <p class="fout" id="akkoord-fout" data-melding="Vink aan dat je akkoord gaat met de privacyverklaring."></p>
       </div>
+
+      <!-- Lokkertje voor spambots: mensen zien en vullen dit veld niet. -->
+      <input type="checkbox" name="botcheck" class="visueel-verborgen" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
       <div class="breed verstuur">
         <button class="knop" type="submit">Verstuur aanvraag</button>
@@ -198,12 +202,29 @@ const daarna = [
       knop.disabled = true;
       knop.textContent = 'Bezig met versturen';
       try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...data, workshop: workshopNaam }),
-        });
-        if (!res.ok) throw new Error(String(res.status));
+        // Als gewoon formulier (FormData), niet als JSON: dan stuurt de browser
+        // geen CORS-preflight vooraf, en die blokkeert Web3Forms soms.
+        const inhoud: [string, string][] = [
+          ['access_key', form.dataset.key ?? ''],
+          ['subject', `Aanvraag workshop: ${workshopNaam} (${data.organisatie})`],
+          ['from_name', data.naam],
+          ['Naam', data.naam],
+          ['email', data.email],
+          ['Organisatie', data.organisatie],
+          ['Telefoon', data.telefoon],
+          ['Workshop', workshopNaam],
+          ['Soort organisatie', data.soort],
+          ['Aantal deelnemers', data.aantal],
+          ['Plaats', data.plaats],
+          ['Wanneer', data.periode],
+          ['Bericht', data.bericht],
+        ];
+        const verzending = new FormData();
+        for (const [naam, waarde] of inhoud) if (waarde) verzending.append(naam, waarde);
+        if (data.botcheck) verzending.append('botcheck', 'on');
+        const res = await fetch(endpoint, { method: 'POST', body: verzending });
+        const antwoord = await res.json().catch(() => ({}));
+        if (!res.ok || antwoord.success === false) throw new Error(String(res.status));
         form.reset();
         meldStatus(`Aanvraag verstuurd. Je krijgt antwoord op ${data.email.replace(/[<>&"]/g, '')}.`, 'goed');
       } catch {
