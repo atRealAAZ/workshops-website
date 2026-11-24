@@ -7,14 +7,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "start": "serve dist --no-port-switching --listen tcp://0.0.0.0:${PORT:-3000}"
+    "start": "node server.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource-variable/archivo": "^5.3.0",
     "@fontsource/atkinson-hyperlegible": "^5.3.0",
     "astro": "^7.4.8",
-    "serve": "^14.2.7"
+    "serve-handler": "^6.1.8"
   },
   "engines": {
     "node": "24"

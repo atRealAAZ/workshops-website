@@ -26,13 +26,13 @@ Pagina's: `/`, `/workshops/`, `/workshops/<slug>/`, `/aanpak/`, `/over/`,
 ## Voor livegang
 
 - **Railway:** koppel de repo; Railway draait `npm run build` en daarna
-  `npm start` (`serve` op `$PORT`, met de echte 404-pagina). Node-versie staat
-  in `engines` in `package.json`.
-
+  `npm start` (`server.mjs` op `$PORT`, met de echte 404-pagina). Elk ander
+  domein dan `url` (meemaken.xyz, www., *.up.railway.app) krijgt een 301 naar
+  hetzelfde pad op `url`. Node-versie staat in `engines` in `package.json`.
 - **Domein:** vul `url` in `src/config.ts` in (bijv. `https://meemaken.nl`).
   Pas dan komen er een sitemap, canonieke links en een `Sitemap:`-regel in
   `robots.txt` in de build.
-- **E-mailadres:** `contactEmail` in `src/config.ts` is nog een plaatshouder.
+- **E-mailadres:** `contactEmail` (hallo@meemaken.nl) wordt via ImprovMX doorgestuurd naar Gmail.
 - **Formulier:** gaat via Web3Forms (`formEndpoint`, `formKey` in
   `src/config.ts`) naar de Gmail waar de key bij hoort. Web3Forms weigert
   verzoeken van buiten een browser, dus testen met curl werkt niet. Maak

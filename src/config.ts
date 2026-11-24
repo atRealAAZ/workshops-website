@@ -9,10 +9,9 @@ export const site = {
   // Het volledige domein, zonder slash aan het eind, bijv. 'https://meemaken.nl'.
   // Zolang dit leeg is, komen er geen canonieke links en geen sitemap in de
   // build: met een verkeerd domein vertel je Google het verkeerde adres.
-  url: '',
+  url: 'https://meemaken.nl',
 
-  // TODO: vervang door je echte adres. example.com is een plaatshouder.
-  contactEmail: 'hallo@meemaken.xyz',
+  contactEmail: 'hallo@meemaken.nl',
 
   // Het formulier gaat via Web3Forms naar de Gmail waar de key bij hoort.
   // De key is bedoeld om openbaar te zijn. Maak formEndpoint leeg om terug te
