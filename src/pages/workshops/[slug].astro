@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import WorkshopCover from '../../components/WorkshopCover.astro';
 import Afsluiter from '../../components/Afsluiter.astro';
@@ -15,10 +16,14 @@ const anderen = workshops.filter((x) => x.slug !== w.slug);
 const totaal = w.programma.reduce((s, b) => s + b.minuten, 0);
 const doenMinuten = w.programma.filter((b) => b.doen).reduce((s, b) => s + b.minuten, 0);
 const planHref = `/contact/?workshop=${w.slug}`;
+// Eigen deelafbeelding als die er is (public/og/<slug>.png), anders die van de site.
+const deelbeeld = existsSync(`public/og/${w.slug}.png`) ? `/og/${w.slug}.png` : undefined;
 ---
 <Base
   titel={w.seoTitel}
   beschrijving={w.seoBeschrijving}
+  afbeelding={deelbeeld}
+  afbeeldingAlt={deelbeeld && `Workshop ${w.titel}: ${w.vraag}`}
   schema={[
     cursus(w),
     kruimelpad([

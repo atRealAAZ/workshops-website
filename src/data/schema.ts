@@ -20,7 +20,13 @@ export function organisatie() {
     email: site.contactEmail,
     description:
       'Interactieve workshops van 90 minuten over filterbubbels, nepnieuws en democratie, voor bibliotheken, gemeenten, scholen en organisaties.',
-    founder: { '@type': 'Person', name: site.owner },
+    founder: {
+      '@type': 'Person',
+      // Zelfde @id als op arthurzwartsenberg.com, zodat zoekmachines zien dat het om dezelfde persoon gaat.
+      '@id': `${site.ownerUrl}/#person`,
+      name: site.owner,
+      url: `${site.ownerUrl}/`,
+    },
     areaServed: { '@type': 'Country', name: 'Nederland' },
     knowsAbout: [
       'Mediawijsheid',

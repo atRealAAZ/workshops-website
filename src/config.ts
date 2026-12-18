@@ -5,6 +5,8 @@ export const site = {
   name: 'Meemaken',
   tagline: 'Interactieve workshops over de digitale samenleving',
   owner: 'Arthur Zwartsenberg',
+  // Persoonlijke site van de eigenaar; gelinkt vanaf /over/ en in de schema-data.
+  ownerUrl: 'https://www.arthurzwartsenberg.com',
 
   // Het volledige domein, zonder slash aan het eind, bijv. 'https://meemaken.nl'.
   // Zolang dit leeg is, komen er geen canonieke links en geen sitemap in de

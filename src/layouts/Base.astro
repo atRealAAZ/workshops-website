@@ -12,15 +12,22 @@ interface Props {
   schema?: object[];
   /** true = niet opnemen in zoekmachines (bijv. de 404) */
   nietIndexeren?: boolean;
+  /** Deelafbeelding (1200x630) in public/, voor LinkedIn, WhatsApp en zoekresultaten */
+  afbeelding?: string;
+  afbeeldingAlt?: string;
 }
 const {
   titel = 'Interactieve workshops over nepnieuws, filterbubbels en democratie',
   beschrijving = 'Drie interactieve workshops van 90 minuten over filterbubbels, nepnieuws en democratie. Voor bibliotheken, gemeenten, scholen en organisaties.',
   schema = [],
   nietIndexeren = false,
+  afbeelding = '/og/meemaken.png',
+  afbeeldingAlt = 'Meemaken: interactieve workshops over algoritmes, nepnieuws en democratie',
 } = Astro.props;
 const volledigeTitel = `${titel} | ${site.name}`;
 const canoniek = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+// Deelplatforms willen een volledig adres; zonder domein laten we het weg.
+const deelbeeld = Astro.site ? new URL(afbeelding, Astro.site).href : undefined;
 // Lege velden (bijv. url zolang er geen domein is) weglaten, en '<' escapen
 // zodat de JSON nooit een </script> kan bevatten.
 const jsonLd = schema.map((s) => JSON.stringify(s).replace(/</g, '\\u003c'));
@@ -40,6 +47,11 @@ const jsonLd = schema.map((s) => JSON.stringify(s).replace(/</g, '\\u003c'));
     <meta property="og:site_name" content={site.name} />
     {canoniek && <link rel="canonical" href={canoniek} />}
     {canoniek && <meta property="og:url" content={canoniek} />}
+    {deelbeeld && <meta property="og:image" content={deelbeeld} />}
+    {deelbeeld && <meta property="og:image:width" content="1200" />}
+    {deelbeeld && <meta property="og:image:height" content="630" />}
+    {deelbeeld && <meta property="og:image:alt" content={afbeeldingAlt} />}
+    <meta name="twitter:card" content={deelbeeld ? 'summary_large_image' : 'summary'} />
     {jsonLd.map((j) => <script type="application/ld+json" set:html={j} />)}
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

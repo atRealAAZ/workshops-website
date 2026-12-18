@@ -48,5 +48,14 @@ Per workshop staan zoektitel, omschrijving en thema's in `src/data/workshops.ts`
 Gestructureerde data (schema.org) staat in `src/data/schema.ts`. `/llms.txt` en
 `/robots.txt` worden uit dezelfde data gemaakt.
 
+- **Deelafbeeldingen** (1200x630, voor LinkedIn, WhatsApp en zoekresultaten)
+  staan in `public/og/`: `meemaken.png` voor de site, `<slug>.png` per
+  workshop. Een workshop zonder eigen plaatje krijgt dat van de site. Verander
+  je een titel of vraag, maak het plaatje dan opnieuw.
+- **IndexNow:** `server.mjs` meldt een minuut na elke start in de
+  Railway-productieomgeving alle pagina's uit de sitemap bij IndexNow (Bing,
+  Yandex, Seznam, Naver). Zie de Railway-logs: `IndexNow: … gemeld, status 200`
+  (of 202) betekent dat het gelukt is. De sleutel staat in `server.mjs`.
+
 Geen cookies, geen trackers; lettertypes (Archivo, Atkinson Hyperlegible)
 worden zelf gehost via Fontsource.
