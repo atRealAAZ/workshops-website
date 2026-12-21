@@ -31,7 +31,17 @@ http
       res.end(indexNowSleutel);
       return;
     }
-    return handler(req, res, { public: 'dist' });
+    // Eén adres per pagina: /workshops/x gaat met een 301 naar /workshops/x/, zoals
+    // in de sitemap en de canonieke links, anders ziet Google twee pagina's met
+    // dezelfde inhoud. Bestanden (robots.txt, .png) niet; de query gaat mee.
+    const { pathname, search } = new URL(req.url ?? '/', 'http://x');
+    if (!pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(pathname)) {
+      res.writeHead(301, { Location: `${pathname}/${search}` });
+      res.end();
+      return;
+    }
+    // Geen mappenoverzicht (bijv. /_astro/): dat is geen pagina.
+    return handler(req, res, { public: 'dist', directoryListing: false });
   })
   .listen(poort, '0.0.0.0', () => {
     console.log(`Site op poort ${poort}`);
